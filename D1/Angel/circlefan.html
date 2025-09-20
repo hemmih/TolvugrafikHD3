@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+<meta charset="utf-8" />
+<title>circlefan – teygður upp/niður með time</title>
+
+
+<script id="vertex-shader" type="x-shader/x-vertex">
+uniform float time;                      
+attribute vec4 vPosition;
+
+void main() {
+    vec4 t = vPosition;
+    float s = 1.0 + 0.35 * sin(0.003 * time);
+    t.y *= s;
+    gl_Position = t;
+}
+</script>
+
+<script id="fragment-shader" type="x-shader/x-fragment">
+precision mediump float;
+uniform vec4 rcolor;   
+void main() {
+    gl_FragColor = rcolor;
+}
+</script>
+
+<script src="../Common/webgl-utils.js"></script>
+<script src="../Common/initShaders.js"></script>
+<script src="../Common/MV.js"></script>
+
+<script src="circlefan.js"></script>
+</head>
+
+<body>
+<canvas id="gl-canvas" width="512" height="512">
+Vafrinn þinn styður ekki HTML5 canvas.
+</canvas>
+</body>
+</html>
